@@ -1048,7 +1048,7 @@
         <div class="progress-track">
           <div class="progress-fill" id="couponProgressFill"></div>
         </div>
-        <div class="progress-text" id="couponProgressText">0 / 4 diklaim</div>
+        <div class="progress-text" id="couponProgressText">0 / 2 diklaim</div>
       </div>
 
       <div class="coupons-grid" id="couponsGrid"></div>
@@ -1098,38 +1098,6 @@
     Dibuat dengan cinta dari Syada dan sedikit bulu kucing 🐾 
   </footer>
 
-  <!-- MODAL EDIT SURAT -->
-  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="editModalTitle">✏️ Edit Surat Ulang Tahun</h3>
-        <button class="icon-btn" type="button" id="closeModalBtn" aria-label="Tutup modal">✕</button>
-      </div>
-      <form id="editForm">
-        <div class="form-group">
-          <label for="inputRecipient">Nama Penerima</label>
-          <input class="form-control" id="inputRecipient" type="text" maxlength="40" required />
-        </div>
-        <div class="form-group">
-          <label for="inputDate">Tanggal Surat</label>
-          <input class="form-control" id="inputDate" type="text" maxlength="40" required />
-        </div>
-        <div class="form-group">
-          <label for="inputSender">Nama Pengirim</label>
-          <input class="form-control" id="inputSender" type="text" maxlength="40" required />
-        </div>
-        <div class="form-group">
-          <label for="inputLetterBody">Isi Surat (pisahkan paragraf dengan baris kosong)</label>
-          <textarea class="form-control" id="inputLetterBody" required></textarea>
-        </div>
-        <div class="btn-row" style="justify-content: flex-end;">
-          <button class="btn btn-secondary" type="button" id="resetDefaultBtn">Reset Default</button>
-          <button class="btn btn-primary" type="submit">Simpan Perubahan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1168,7 +1136,7 @@
       }
     ];
 
-    const STORAGE_KEY = "cat_birthday_gift_v1";
+    const STORAGE_KEY = "cat_birthday_gift_v2";
 
     /* State Helpers */
     function loadState() {
@@ -1400,55 +1368,6 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast("Surat berhasil disimpan ke .txt 📄");
-    });
-
-    /* Edit Modal */
-    const editModal = document.getElementById("editModal");
-    function openEditModal() {
-      document.getElementById("inputRecipient").value = state.recipient;
-      document.getElementById("inputDate").value = state.date;
-      document.getElementById("inputSender").value = state.sender;
-      document.getElementById("inputLetterBody").value = state.letterParagraphs.join("\n\n");
-      editModal.classList.add("open");
-    }
-
-    function closeEditModal() {
-      editModal.classList.remove("open");
-    }
-
-    document.getElementById("editLetterBtn").addEventListener("click", openEditModal);
-    document.getElementById("editFromClosedBtn").addEventListener("click", openEditModal);
-    document.getElementById("closeModalBtn").addEventListener("click", closeEditModal);
-    editModal.addEventListener("click", (e) => {
-      if (e.target === editModal) closeEditModal();
-    });
-
-    document.getElementById("editForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      state.recipient = document.getElementById("inputRecipient").value.trim() || DEFAULT_CONFIG.recipient;
-      state.date = document.getElementById("inputDate").value.trim() || DEFAULT_CONFIG.date;
-      state.sender = document.getElementById("inputSender").value.trim() || DEFAULT_CONFIG.sender;
-      const rawBody = document.getElementById("inputLetterBody").value.trim();
-      const paras = rawBody.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-      state.letterParagraphs = paras.length ? paras : DEFAULT_CONFIG.letterParagraphs.slice();
-      saveState();
-      renderContent();
-      closeEditModal();
-      showToast("Surat berhasil diperbarui 💌");
-    });
-
-    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-      state.recipient = DEFAULT_CONFIG.recipient;
-      state.date = DEFAULT_CONFIG.date;
-      state.sender = DEFAULT_CONFIG.sender;
-      state.letterParagraphs = DEFAULT_CONFIG.letterParagraphs.slice();
-      saveState();
-      renderContent();
-      document.getElementById("inputRecipient").value = state.recipient;
-      document.getElementById("inputDate").value = state.date;
-      document.getElementById("inputSender").value = state.sender;
-      document.getElementById("inputLetterBody").value = state.letterParagraphs.join("\n\n");
-      showToast("Surat dikembalikan ke contoh awal");
     });
 
     /* Coupons */
