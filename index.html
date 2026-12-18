@@ -1181,7 +1181,7 @@
 
     /* Web Audio Cute Sounds */
     function ensureAudio() {
-      if (!state.soundOn) return null;
+      if (state.soundOn === false) return null;
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return null;
       if (!audioCtx) {
@@ -1351,7 +1351,7 @@
         "",
         state.letterParagraphs.join("\n\n"),
         "",
-        "Dengan hangat,",
+        "With love,",
         state.sender
       ].join("\n");
 
