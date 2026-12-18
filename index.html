@@ -1040,8 +1040,8 @@
     <!-- PAGE 3: KUPON -->
     <section id="page-kupon" class="page" aria-label="Halaman Kupon Hadiah">
       <div class="section-head">
-        <h2>Kupon Hadiah Kucing</h2>
-        <p>Klik klaim pada kupon yang mau kamu pakai. Status klaim tersimpan otomatis di browser ini.</p>
+        <h2>Kupon Berhadiyahh</h2>
+        <p>Klik klaim pada kupon yang mau kamu pakai. Status klaim bakal kesimpen otomatis.</p>
       </div>
 
       <div class="coupon-progress-bar">
@@ -1140,33 +1140,30 @@
 
     /* State Helpers */
     function loadState() {
+      let claimedCoupons = {};
+      let petCount = 0;
+      let soundOn = true;
+
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return {
-            recipient: parsed.recipient || DEFAULT_CONFIG.recipient,
-            sender: parsed.sender || DEFAULT_CONFIG.sender,
-            date: parsed.date || DEFAULT_CONFIG.date,
-            letterParagraphs: Array.isArray(parsed.letterParagraphs) && parsed.letterParagraphs.length
-              ? parsed.letterParagraphs
-              : DEFAULT_CONFIG.letterParagraphs.slice(),
-            claimedCoupons: parsed.claimedCoupons || {},
-            petCount: typeof parsed.petCount === "number" ? parsed.petCount : 0,
-            soundOn: typeof parsed.soundOn === "boolean" ? parsed.soundOn : true
-          };
+          claimedCoupons = parsed.claimedCoupons || {};
+          petCount = typeof parsed.petCount === "number" ? parsed.petCount : 0;
+          soundOn = typeof parsed.soundOn === "boolean" ? parsed.soundOn : true;
         }
       } catch (e) {
         // localStorage tidak tersedia
       }
+
       return {
         recipient: DEFAULT_CONFIG.recipient,
         sender: DEFAULT_CONFIG.sender,
         date: DEFAULT_CONFIG.date,
         letterParagraphs: DEFAULT_CONFIG.letterParagraphs.slice(),
-        claimedCoupons: {},
-        petCount: 0,
-        soundOn: true
+        claimedCoupons,
+        petCount,
+        soundOn
       };
     }
 
