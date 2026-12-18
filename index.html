@@ -1018,11 +1018,11 @@
             <span>🐾 Cat Mail Express</span>
             <span id="letterDate">18 Desember 2026</span>
           </div>
-          <h3 class="letter-greeting" id="letterGreeting">Untuk Kamu,</h3>
+          <h3 class="letter-greeting" id="letterGreeting">Untuk Keisya,</h3>
           <div class="letter-body" id="letterBody"></div>
           <div class="letter-sign">
-            <div class="letter-sign-label">Dengan hangat,</div>
-            <div class="letter-sign-name" id="letterSender">Dari Aku</div>
+            <div class="letter-sign-label">With love,</div>
+            <div class="letter-sign-name" id="letterSender">Syada</div>
           </div>
         </article>
 
@@ -1058,7 +1058,7 @@
     <section id="page-elus" class="page" aria-label="Halaman Elus Kucing">
       <div class="section-head">
         <h2>Pojok Elus Kucing</h2>
-        <p>Ketuk kucingnya pelan-pelan buat kasih elusan ulang tahun dan kumpulkan dengkur bahagia.</p>
+        <p>Ketuk kucingnya pelan-pelan dan penuh cinta, boleh sambil nyanyi juga Kei. Anggap aja ini kucing-kucing in real life mu yoy >o< </p>
       </div>
 
       <div class="pet-card">
@@ -1106,7 +1106,7 @@
        ========================================================================= */
     const DEFAULT_CONFIG = {
       recipient: "Destifi Keisya",
-      sender: "Dari Syada",
+      sender: "Syada",
       date: "18 Desember 2026",
       letterParagraphs: [
         "Barakallah fii Umrik Keisya!",
@@ -1316,7 +1316,7 @@
     document.getElementById("celebrateBtn").addEventListener("click", () => {
       fireConfetti(110);
       playBirthdayChime();
-      document.getElementById("wishStatus").textContent = "Yeay! Lilin sudah ditiup — semoga semua harapan baikmu terwujud ✨";
+      document.getElementById("wishStatus").textContent = "Yeay! Lilin sudah ditiup, tanda ga sabar buat menjemput kesuksesan hihi ✨";
       showToast("생일 축하해! 🎂");
     });
 
@@ -1446,7 +1446,7 @@
       if (count === 0) return "Zzz... lagi tidur nyenyak 💤";
       if (count < 4) return "Mmmm... mulai bangun nih 🐾";
       if (count < 8) return "Prrrr... enak banget dielus~ ✨";
-      if (count < 14) return "Senang banget! Tambah lagi dong 💖";
+      if (count < 14) return "Senang banget! Elus lagi pls 💖";
       return "Meow! Selamat ulang tahun yaa! 🎉";
     }
 
@@ -1483,7 +1483,7 @@
 
       if (state.petCount === 15) {
         fireConfetti(70);
-        showToast("Kucingnya super bahagia! 15 elusan tercapai 🎉");
+        showToast("Selamat Kei, tuh cuking'nya seneng maksimal wkw 🎉");
       }
     }
 
